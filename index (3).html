@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#121212">
+<title>Nirvana Music</title>
+<style>
+:root{--green:#1ed760;--bg:#080808;--panel:#181818;--text:#fff;--muted:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:125px}
+button{cursor:pointer;border:none;color:white;background:transparent}
+header{padding:20px;display:flex;align-items:center;justify-content:space-between}
+.logo{color:var(--green);font-size:26px;font-weight:bold}
+.add-btn{background:var(--green);color:black;padding:12px 18px;border-radius:25px;font-weight:bold}
+.search{padding:0 20px 20px}
+.search input{width:100%;background:#242424;color:white;border:none;padding:15px;border-radius:30px;font-size:16px;outline:none}
+nav{display:flex;gap:10px;padding:0 20px 20px}
+nav button{background:#242424;padding:10px 18px;border-radius:20px}
+nav button.active{background:white;color:black}
+h2{padding:15px 20px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px 20px}
+.album{background:#181818;padding:12px;border-radius:12px;cursor:pointer}
+.album:hover{background:#292929}
+.art{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#1ed760,#153a2b);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:50px;margin-bottom:12px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover}
+.album p{color:#aaa;font-size:13px;margin-top:7px}
+.song-list{padding:0 20px}
+.song{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;cursor:pointer}
+.song:hover{background:#252525}
+.song-cover{width:52px;height:52px;background:#282828;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.song-cover img{width:100%;height:100%;object-fit:cover}
+.song-info{flex:1;min-width:0}
+.song-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-info p{color:#aaa;font-size:13px;margin-top:5px}
+.empty{text-align:center;color:#aaa;padding:35px 20px}
+.player{position:fixed;bottom:0;left:0;width:100%;background:#181818;border-top:1px solid #333;padding:12px 15px;z-index:99}
+.player-top{display:flex;align-items:center;gap:12px}
+.player-cover{width:48px;height:48px;background:#333;border-radius:6px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.player-cover img{width:100%;height:100%;object-fit:cover}
+.now-playing{flex:1;min-width:0}
+.now-playing strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-playing p{font-size:12px;color:#aaa;margin-top:5px}
+.controls{display:flex;align-items:center;gap:8px}
+.controls button{font-size:19px}
+.play-btn{width:40px;height:40px;background:white;color:black;border-radius:50%;font-size:18px!important}
+.like-btn{color:var(--green)}
+.progress{display:flex;align-items:center;gap:8px;font-size:10px;color:#aaa;margin-top:10px}
+input[type=range]{flex:1;accent-color:var(--green);min-width:0}
+.extra-controls{display:flex;justify-content:center;gap:20px;margin-top:7px}
+.extra-controls button{font-size:13px;color:#aaa}
+.extra-controls button.active{color:var(--green)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}main{max-width:1100px;margin:auto}.player{padding-left:8%;padding-right:8%}}
+</style>
+</head>
+<body>
+<header><div class="logo">♫ Nirvana</div><button class="add-btn" onclick="document.getElementById('upload').click()">+ Add Music</button></header>
+<input type="file" id="upload" accept="audio/*" multiple hidden>
+<div class="search"><input type="search" id="search" placeholder="Search songs..."></div>
+<nav><button class="active" id="allTab" onclick="setView('all')">All</button><button id="favTab" onclick="setView('favorites')">❤️ Favorites</button><button id="playlistTab" onclick="setView('playlist')">Playlist</button></nav>
+<main>
+<h2 id="heading">Your Music</h2>
+<div class="grid">
+<div class="album" onclick="setView('all')"><div class="art">🎵</div><strong>All Songs</strong><p>Your music library</p></div>
+<div class="album" onclick="setView('favorites')"><div class="art" style="background:linear-gradient(135deg,#f44,#522)">❤️</div><strong>Favorites</strong><p>Music you love</p></div>
+<div class="album" onclick="setView('playlist')"><div class="art" style="background:linear-gradient(135deg,#4b5cff,#202040)">🎧</div><strong>My Playlist</strong><p>Your personal collection</p></div>
+</div>
+<h2>Tracks</h2><div class="song-list" id="songList"></div>
+</main>
+<div class="player">
+<div class="player-top"><div class="player-cover" id="playerCover">🎵</div><div class="now-playing"><strong id="trackName">Nirvana Music</strong><p id="artistName">Choose your song</p></div>
+<div class="controls"><button onclick="previous()">⏮</button><button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button><button onclick="next()">⏭</button><button class="like-btn" id="likeBtn" onclick="toggleFavorite()">♡</button></div></div>
+<div class="progress"><span id="currentTime">0:00</span><input type="range" id="seek" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+<div class="extra-controls"><button id="shuffleBtn" onclick="shuffleToggle()">🔀 Shuffle</button><button id="repeatBtn" onclick="repeatToggle()">🔁 Repeat</button><button onclick="volumeToggle()">🔊 Volume</button></div>
+</div>
+<audio id="audio"></audio>
+<script>
+const audio=document.getElementById("audio");
+let songs=[],favorites=new Set(),playlist=new Set(),current=-1,view="all",shuffle=false,repeat=false;
+function formatTime(seconds){if(!Number.isFinite(seconds))return"0:00";return Math.floor(seconds/60)+":"+String(Math.floor(seconds%60)).padStart(2,"0")}
+document.getElementById("upload").addEventListener("change",function(e){Array.from(e.target.files).forEach(file=>songs.push({title:file.name.replace(/\.[^/.]+$/,""),artist:"Local Music",url:URL.createObjectURL(file),cover:"",file}));render();e.target.value=""});
+function setView(type){view=type;document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(type==="all"){allTab.classList.add("active");heading.textContent="Your Music"}if(type==="favorites"){favTab.classList.add("active");heading.textContent="Favorites"}if(type==="playlist"){playlistTab.classList.add("active");heading.textContent="My Playlist"}render()}
+function render(){const list=document.getElementById("songList");list.innerHTML="";const query=document.getElementById("search").value.toLowerCase();const filtered=songs.map((song,index)=>({song,index})).filter(item=>{const match=item.song.title.toLowerCase().includes(query);if(view==="favorites")return match&&favorites.has(item.index);if(view==="playlist")return match&&playlist.has(item.index);return match});if(!filtered.length){list.innerHTML='<div class="empty">No songs found 🎵<br><br>Upload your music to get started.</div>';return}filtered.forEach(({song,index})=>{const row=document.createElement("div");row.className="song";const cover=document.createElement("div");cover.className="song-cover";if(song.cover){const img=document.createElement("img");img.src=song.cover;cover.appendChild(img)}else cover.textContent="🎵";const info=document.createElement("div");info.className="song-info";const title=document.createElement("strong");title.textContent=song.title;const artist=document.createElement("p");artist.textContent=song.artist;info.append(title,artist);const actions=document.createElement("button");actions.textContent=favorites.has(index)?"❤️":"♡";actions.onclick=e=>{e.stopPropagation();favorites.has(index)?favorites.delete(index):favorites.add(index);render()};row.append(cover,info,actions);row.onclick=()=>playSong(index);list.appendChild(row)})}
+function playSong(index){current=index;audio.src=songs[index].url;audio.play().catch(()=>{});trackName.textContent=songs[index].title;artistName.textContent=songs[index].artist;playBtn.textContent="Ⅱ";likeBtn.textContent=favorites.has(index)?"♥":"♡";const cover=document.getElementById("playerCover");if(songs[index].cover)cover.innerHTML='<img src="'+songs[index].cover+'">';else cover.textContent="🎵";render()}
+function togglePlay(){if(current===-1){if(songs.length)playSong(0);return}if(audio.paused){audio.play();playBtn.textContent="Ⅱ"}else{audio.pause();playBtn.textContent="▶"}}
+function next(){if(!songs.length)return;if(shuffle&&songs.length>1){let n;do{n=Math.floor(Math.random()*songs.length)}while(n===current);playSong(n)}else playSong((current+1)%songs.length)}
+function previous(){if(!songs.length)return;if(audio.currentTime>3)audio.currentTime=0;else playSong((current-1+songs.length)%songs.length)}
+function toggleFavorite(){if(current===-1)return;favorites.has(current)?favorites.delete(current):favorites.add(current);likeBtn.textContent=favorites.has(current)?"♥":"♡";render()}
+function shuffleToggle(){shuffle=!shuffle;shuffleBtn.classList.toggle("active",shuffle)}
+function repeatToggle(){repeat=!repeat;audio.loop=repeat;repeatBtn.classList.toggle("active",repeat)}
+function volumeToggle(){let volume=prompt("Volume (0 - 100)",audio.volume*100);if(volume!==null&&volume!=="")audio.volume=Math.max(0,Math.min(1,Number(volume)/100))}
+audio.addEventListener("timeupdate",()=>{currentTime.textContent=formatTime(audio.currentTime);duration.textContent=formatTime(audio.duration);seek.value=audio.duration?audio.currentTime/audio.duration*100:0});
+seek.addEventListener("input",e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration});
+audio.addEventListener("ended",()=>{if(!repeat)next()});search.addEventListener("input",render);render();
+</script>
+</body>
+</html>
