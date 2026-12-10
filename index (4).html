@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Nirvana Music World</title>
+<style>
+:root{--green:#1ed760;--bg:#080808;--panel:#181818;--muted:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;padding-bottom:130px}
+header{padding:20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800;color:var(--green)}
+.tag{font-size:11px;color:#aaa;margin-top:4px}
+.search-wrap{padding:0 20px 18px}
+input,select{background:#242424;color:#fff;border:1px solid #333;border-radius:25px;padding:14px;font-size:15px;outline:none}
+#search{width:100%}
+nav,.genres{display:flex;gap:8px;padding:0 20px 18px;overflow:auto}
+nav button,.genre{border:0;border-radius:22px;background:#242424;color:#fff;padding:11px 17px;white-space:nowrap;cursor:pointer}
+nav button.active,.genre.active{background:var(--green);color:#000;font-weight:bold}
+main{max-width:1100px;margin:auto}
+h2{font-size:21px;padding:15px 20px}
+.tools{display:flex;gap:10px;padding:0 20px 15px;flex-wrap:wrap}
+.tools select{padding:10px 14px}
+.results{padding:0 20px}
+.item{display:flex;align-items:center;gap:13px;padding:12px;border-radius:10px;cursor:pointer}
+.item:hover{background:#222}
+.art{width:58px;height:58px;flex-shrink:0;border-radius:7px;background:linear-gradient(135deg,#1ed760,#172d25);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.info p{font-size:12px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-actions{display:flex;gap:7px;align-items:center}
+.item-actions button{background:#292929;color:#fff;border:0;border-radius:20px;padding:9px 12px;cursor:pointer}
+.item-actions .green{background:var(--green);color:#000}
+.status{color:#aaa;text-align:center;padding:35px 15px;line-height:1.6}
+.player{position:fixed;bottom:0;left:0;width:100%;background:#181818;border-top:1px solid #333;padding:12px 15px;z-index:10}
+.player-top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto}
+.player-art{width:45px;height:45px;border-radius:6px;background:#333;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.player-art img{width:100%;height:100%;object-fit:cover}
+.now{flex:1;min-width:0}
+.now strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now p{font-size:11px;color:#aaa;margin-top:4px}
+.player button{background:transparent;color:white;border:0;font-size:20px;padding:7px;cursor:pointer}
+.player .play{background:#fff;color:#000;width:38px;height:38px;border-radius:50%;font-size:17px}
+.timeline{display:flex;align-items:center;gap:8px;font-size:10px;color:#aaa;max-width:700px;margin:8px auto 0}
+.timeline input{flex:1;padding:0;border:0;accent-color:var(--green)}
+.notice{padding:10px 20px;color:#888;font-size:11px;line-height:1.5}
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;padding:0 20px 18px}
+.platform{display:block;text-decoration:none;text-align:center;background:#202020;border:1px solid #333;border-radius:12px;padding:13px 10px;color:#fff;font-size:13px;font-weight:bold}
+.platform small{display:block;color:#aaa;font-weight:normal;font-size:10px;margin-top:5px}
+.platform:hover{border-color:var(--green);background:#292929}
+.item-actions{flex-wrap:wrap}
+.item-actions button,.item-actions a{font-size:11px;text-decoration:none;white-space:nowrap}
+@media(min-width:700px){.player{padding-left:8%;padding-right:8%}.item{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">♫ Nirvana Music World</div><div class="tag">Music • Podcasts • Global audio</div></div></header>
+<div class="search-wrap"><input id="search" type="search" placeholder="Cari lagu, artis, genre atau podcast..."></div>
+<nav>
+<button class="active" data-mode="music">🎵 Music</button>
+<button data-mode="podcast">🎙 Podcasts</button>
+<button data-mode="archive">🌍 Open Audio</button>
+</nav>
+<h2>Global Music Platforms</h2>
+<div class="platforms" id="platforms">
+<a class="platform" target="_blank" rel="noopener" href="https://open.spotify.com/search/">Spotify<small>Search songs & albums ↗</small></a>
+<a class="platform" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=music">YouTube<small>Music videos & official player ↗</small></a>
+<a class="platform" target="_blank" rel="noopener" href="https://music.apple.com/search">Apple Music<small>Find full tracks ↗</small></a>
+<a class="platform" target="_blank" rel="noopener" href="https://www.deezer.com/search/">Deezer<small>Search music catalog ↗</small></a>
+<a class="platform" target="_blank" rel="noopener" href="https://soundcloud.com/search/sounds">SoundCloud<small>Independent & creator music ↗</small></a>
+</div>
+<h2>Music Stations & Genres</h2>
+<div class="genres" id="genres">
+<button class="genre" data-q="lofi hip hop chill">🌙 Lofi & Chill</button>
+<button class="genre" data-q="instrumental piano">🎹 Instrumental</button>
+<button class="genre" data-q="K-pop music">🇰🇷 K-Pop</button>
+<button class="genre" data-q="J-pop music">🇯🇵 J-Pop</button>
+<button class="genre" data-q="Malaysian indie music">🇲🇾 Malaysia</button>
+<button class="genre" data-q="rock music">🎸 Rock</button>
+<button class="genre" data-q="jazz music">🎷 Jazz</button>
+<button class="genre" data-q="classical music">🎻 Classical</button>
+<button class="genre" data-q="electronic dance music">⚡ EDM</button>
+<button class="genre" data-q="ambient relaxing music">🌌 Ambient</button>
+</div>
+<div class="tools">
+<select id="country">
+<option value="US">Global / US Catalog</option><option value="GB">United Kingdom</option><option value="MY">Malaysia</option><option value="JP">Japan</option><option value="KR">South Korea</option><option value="IN">India</option><option value="FR">France</option><option value="BR">Brazil</option><option value="AU">Australia</option><option value="CA">Canada</option>
+</select>
+<select id="limit"><option value="25">25 results</option><option value="50">50 results</option></select>
+</div>
+<main>
+<h2 id="heading">Explore Audio</h2>
+<div class="results" id="results"><div class="status">Pilih genre di atas atau cari tajuk lagu, artis dan podcast.<br>Open Audio memaparkan rakaman yang tersedia di Internet Archive.</div></div>
+<div class="notice">Nirvana Music menggabungkan carian katalog iTunes dan audio terbuka Internet Archive dengan pautan carian Spotify, YouTube, Apple Music, Deezer dan SoundCloud. Lagu penuh dimainkan di platform rasmi masing-masing; preview dan audio terbuka bergantung pada ketersediaan serta hak penerbit.</div>
+</main>
+<div class="player">
+<div class="player-top">
+<div class="player-art" id="playerArt">♫</div>
+<div class="now"><strong id="trackName">Nirvana Music World</strong><p id="trackArtist">Pilih lagu atau audio untuk dimainkan</p></div>
+<button onclick="prevTrack()">⏮</button><button class="play" id="playBtn" onclick="togglePlay()">▶</button><button onclick="nextTrack()">⏭</button>
+</div>
+<div class="timeline"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="dur">0:00</span></div>
+</div>
+<audio id="audio"></audio>
+<script>
+const searchBox=document.getElementById('search'),results=document.getElementById('results'),audio=document.getElementById('audio');
+const country=document.getElementById('country'),limit=document.getElementById('limit');
+let mode='music',items=[],current=-1,debounce;
+function time(s){if(!Number.isFinite(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function setMode(m){mode=m;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));document.getElementById('heading').textContent=m==='music'?'Music Search':m==='podcast'?'Podcast Search':'Open Audio Search';if(searchBox.value.trim())search()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+document.querySelectorAll('.genre').forEach(b=>b.onclick=()=>{document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));b.classList.add('active');searchBox.value=b.dataset.q;setMode('archive');search()});
+searchBox.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{updatePlatformLinks();search()},450)});
+function updatePlatformLinks(){const q=encodeURIComponent(searchBox.value.trim()||'music');document.querySelectorAll('#platforms .platform').forEach(a=>{const name=a.textContent.toLowerCase();if(name.includes('spotify'))a.href='https://open.spotify.com/search/'+q;if(name.includes('youtube'))a.href='https://www.youtube.com/results?search_query='+q;if(name.includes('apple'))a.href='https://music.apple.com/search?term='+q;if(name.includes('deezer'))a.href='https://www.deezer.com/search/'+q;if(name.includes('soundcloud'))a.href='https://soundcloud.com/search/sounds?q='+q});}
+updatePlatformLinks();
+country.addEventListener('change',()=>{if(searchBox.value.trim())search()});
+limit.addEventListener('change',()=>{if(searchBox.value.trim())search()});
+async function search(){
+const q=searchBox.value.trim();if(!q){results.innerHTML='<div class="status">Cari tajuk atau pilih genre untuk mula.</div>';return}
+results.innerHTML='<div class="status">Sedang mencari audio... ⏳</div>';
+try{
+if(mode==='archive'){await searchArchive(q);return}
+const entity=mode==='podcast'?'podcast':'song';
+const url='https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&entity='+entity+'&limit='+limit.value+'&country='+country.value;
+const r=await fetch(url);if(!r.ok)throw Error();const d=await r.json();items=d.results||[];render(items);
+}catch(e){results.innerHTML='<div class="status">Carian tidak berjaya. Cuba lagi atau gunakan Open Audio.</div>'}
+}
+async function searchArchive(q){
+const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'+AND+mediatype%3A(audio)&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&rows='+limit.value+'&page=1&output=json';
+const r=await fetch(url);if(!r.ok)throw Error();const d=await r.json();
+items=(d.response.docs||[]).map(x=>({trackName:x.title,artistName:x.creator||'Internet Archive',collectionName:'Open Audio '+(x.year||''),trackViewUrl:'https://archive.org/details/'+x.identifier,previewUrl:'https://archive.org/metadata/'+x.identifier,archiveId:x.identifier}));render(items);
+}
+function render(list){
+results.innerHTML='';if(!list.length){results.innerHTML='<div class="status">Tiada hasil ditemui. Cuba kata carian lain.</div>';return}
+list.forEach((x,i)=>{
+const row=document.createElement('div');row.className='item';
+const art=document.createElement('div');art.className='art';const cover=x.artworkUrl100||x.artworkUrl600;
+if(cover){const img=document.createElement('img');img.src=cover;art.appendChild(img)}else art.textContent=mode==='podcast'?'🎙':'♫';
+const info=document.createElement('div');info.className='info';const title=document.createElement('strong');title.textContent=x.trackName||x.title||'Untitled audio';const p=document.createElement('p');p.textContent=(x.artistName||x.creator||'Audio')+' • '+(x.collectionName||'Audio catalog');info.append(title,p);
+const actions=document.createElement('div');actions.className='item-actions';const query=encodeURIComponent((x.trackName||x.title||'')+' '+(x.artistName||x.creator||''));const spotify=document.createElement('a');spotify.href='https://open.spotify.com/search/'+query;spotify.target='_blank';spotify.rel='noopener';spotify.textContent='Spotify ↗';const youtube=document.createElement('a');youtube.href='https://www.youtube.com/results?search_query='+query;youtube.target='_blank';youtube.rel='noopener';youtube.textContent='YouTube ↗';const play=document.createElement('button');play.className='green';play.textContent=x.previewUrl?'▶ Play':'↗ Open';play.onclick=()=>x.previewUrl?playItem(i):window.open(x.trackViewUrl,'_blank','noopener');const link=document.createElement('button');link.textContent='Details ↗';link.onclick=()=>window.open(x.trackViewUrl||x.collectionViewUrl,'_blank','noopener');actions.append(play,link,spotify,youtube);row.append(art,info,actions);results.appendChild(row);
+});
+}
+async function playItem(i){
+const x=items[i];if(!x)return;
+if(x.archiveId){
+try{
+const r=await fetch(x.previewUrl);const m=await r.json();
+const files=(m.files||[]).filter(f=>f.name&&/\.(mp3|ogg|flac|wav|m4a)$/i.test(f.name)&&Number(f.size)>0);
+if(!files.length){window.open(x.trackViewUrl,'_blank','noopener');return}
+const f=files.find(f=>/mp3/i.test(f.name))||files[0];
+audio.src='https://archive.org/download/'+encodeURIComponent(x.archiveId)+'/'+f.name.split('/').map(encodeURIComponent).join('/');
+}catch(e){window.open(x.trackViewUrl,'_blank','noopener');return}
+}else{if(!x.previewUrl){window.open(x.trackViewUrl,'_blank','noopener');return}audio.src=x.previewUrl}
+current=i;document.getElementById('trackName').textContent=x.trackName||x.title||'Audio';document.getElementById('trackArtist').textContent=x.artistName||x.creator||'Unknown artist';
+const art=document.getElementById('playerArt');art.innerHTML='';const cover=x.artworkUrl100||x.artworkUrl600;if(cover){const img=document.createElement('img');img.src=cover;art.appendChild(img)}else art.textContent='♫';
+audio.play().then(()=>document.getElementById('playBtn').textContent='Ⅱ').catch(()=>{document.getElementById('playBtn').textContent='▶';alert('Audio tidak dapat dimainkan terus. Cuba Details untuk buka sumber asal.')});
+}
+function togglePlay(){if(!audio.src){if(items.length)playItem(0);return}if(audio.paused){audio.play();document.getElementById('playBtn').textContent='Ⅱ'}else{audio.pause();document.getElementById('playBtn').textContent='▶'}}
+function nextTrack(){if(items.length)playItem((current+1)%items.length)}
+function prevTrack(){if(items.length)playItem((current-1+items.length)%items.length)}
+audio.addEventListener('timeupdate',()=>{document.getElementById('cur').textContent=time(audio.currentTime);document.getElementById('dur').textContent=time(audio.duration);document.getElementById('seek').value=audio.duration?audio.currentTime/audio.duration*100:0});
+document.getElementById('seek').addEventListener('input',e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration});
+audio.addEventListener('ended',nextTrack);
+</script>
+</body>
+</html>
